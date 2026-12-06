@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statistics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Statistics</h1>
+    <a href="index.html">← Back to tasks</a>
+  </header>
+  <p class="desc">Implemented by student ID: <b id="authorId">79787</b></p>
+
+  <section class="card stats">
+    <div class="stat"><div class="v" id="total">–</div><div class="l">Total tasks</div></div>
+    <div class="stat"><div class="v" id="done">–</div><div class="l">Completed</div></div>
+    <div class="stat"><div class="v" id="todo">–</div><div class="l">Incomplete</div></div>
+    <div class="stat"><div class="v" id="pct">–</div><div class="l">Completed %</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Tasks per category</h2>
+    <ul id="perCategory"></ul>
+  </section>
+
+  <button id="refresh">Refresh Statistics</button>
+  <p id="error" class="err"></p>
+</div>
+<script src="api.js"></script>
+<script>
+// Stats computed from live Supabase data
+async function loadStats() {
+  document.getElementById('error').textContent = '';
+  try {
+    const [tasks, cats] = await Promise.all([
+      api('tasks?select=id,completed,category_id'),
+      api('categories?select=*&order=id')
+    ]);
+    const total = tasks.length;
+    const done = tasks.filter(t => t.completed).length;
+    document.getElementById('total').textContent = total;
+    document.getElementById('done').textContent = done;
+    document.getElementById('todo').textContent = total - done;
+    document.getElementById('pct').textContent = total ? (done / total * 100).toFixed(1) + '%' : '0%';
+    document.getElementById('perCategory').innerHTML = cats.map(c => {
+      const n = tasks.filter(t => t.category_id === c.id).length;
+      return `<li class="task"><div class="body">${c.name}</div><b>${n}</b></li>`;
+    }).join('');
+  } catch (e) { document.getElementById('error').textContent = e.message; }
+}
+document.getElementById('refresh').onclick = loadStats;
+loadStats();
+</script>
+</body>
+</html>
