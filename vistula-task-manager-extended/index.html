@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task Manager Extended</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Task Manager <span class="tag">extended</span></h1>
+    <a href="statistics.html">Statistics →</a>
+  </header>
+
+  <section class="card">
+    <h2>Categories</h2>
+    <div id="categoryList" class="chips"></div>
+    <form id="categoryForm" class="row">
+      <input id="categoryName" placeholder="New category name" required>
+      <button>Add category</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 id="formTitle">New task</h2>
+    <form id="taskForm" class="row">
+      <input id="title" placeholder="Title" required>
+      <input id="description" placeholder="Description (optional)">
+      <select id="category"></select>
+      <button id="submitBtn">Add task</button>
+      <button type="button" id="cancelEdit" class="ghost" hidden>Cancel</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="row" style="margin-bottom:10px">
+      <select id="filterCategory"></select>
+      <select id="filterStatus">
+        <option value="">All statuses</option>
+        <option value="false">Incomplete</option>
+        <option value="true">Completed</option>
+      </select>
+    </div>
+    <ul id="taskList"></ul>
+    <p id="error" class="err"></p>
+  </section>
+</div>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
